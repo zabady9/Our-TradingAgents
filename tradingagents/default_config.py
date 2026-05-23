@@ -17,6 +17,19 @@ _ENV_OVERRIDES = {
     "TRADINGAGENTS_MAX_RISK_ROUNDS":      "max_risk_discuss_rounds",
     "TRADINGAGENTS_CHECKPOINT_ENABLED":   "checkpoint_enabled",
     "TRADINGAGENTS_BENCHMARK_TICKER":     "benchmark_ticker",
+    # Broker
+    "TRADINGAGENTS_BROKER_PROVIDER":      "broker_provider",
+    "TRADINGAGENTS_PAPER_TRADING":        "paper_trading",
+    "TRADINGAGENTS_BROKER_API_KEY":       "broker_api_key",
+    "TRADINGAGENTS_BROKER_SECRET":        "broker_secret",
+    "TRADINGAGENTS_BROKER_BASE_URL":      "broker_base_url",
+    # Sizing / risk
+    "TRADINGAGENTS_MAX_POSITION_PCT":     "max_position_pct",
+    "TRADINGAGENTS_RISK_PER_TRADE_PCT":   "risk_per_trade_pct",
+    "TRADINGAGENTS_MAX_OPEN_POSITIONS":   "max_open_positions",
+    "TRADINGAGENTS_DAILY_LOSS_LIMIT_PCT": "daily_loss_limit_pct",
+    # Screener
+    "TRADINGAGENTS_SCREENER_N":           "screener_n_candidates",
 }
 
 
@@ -119,4 +132,27 @@ DEFAULT_CONFIG = _apply_env_overrides({
         ".AX":  "^AXJO",    # Australia (ASX 200)
         "":     "SPY",      # default for US-listed tickers (no suffix)
     },
+    # --- Broker ---
+    "broker_provider":           "paper_sim",   # "alpaca" | "paper_sim"
+    "paper_trading":             True,           # Alpaca paper vs live endpoint
+    "broker_api_key":            None,           # from env; never logged
+    "broker_secret":             None,           # from env; never logged
+    "broker_base_url":           None,           # None = SDK default per mode
+    # --- Order Sizing (risk-based fixed fractional) ---
+    "sizing_method":             "fixed_fractional",
+    "max_position_pct":          0.10,           # max 10% of portfolio per ticker
+    "risk_per_trade_pct":        0.02,           # risk 2% of portfolio per trade
+    "min_cash_reserve_pct":      0.20,           # always keep ≥20% in cash
+    # --- Hard Risk Guards ---
+    "max_open_positions":        5,              # max simultaneous open positions
+    "daily_loss_limit_pct":      0.05,           # halt all trading if day P&L < -5%
+    "min_order_dollars":         10.0,           # skip orders below $10
+    # --- Stock Screener ---
+    "screener_n_candidates":     5,              # tickers to analyze per day
+    "screener_cache_hours":      24,             # how long to cache index components
+    "screener_min_price":        5.0,            # filter penny stocks
+    "screener_min_market_cap_b": 2.0,            # minimum $2B market cap (billions)
+    "screener_volume_ratio_min": 1.5,            # minimum volume vs 20d avg
+    "screener_rsi_min":          40,
+    "screener_rsi_max":          70,
 })
