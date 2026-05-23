@@ -133,7 +133,7 @@ DEFAULT_CONFIG = _apply_env_overrides({
         "":     "SPY",      # default for US-listed tickers (no suffix)
     },
     # --- Broker ---
-    "broker_provider":           "paper_sim",   # "alpaca" | "paper_sim"
+    "broker_provider":           "alpaca",       # "alpaca"
     "paper_trading":             True,           # Alpaca paper vs live endpoint
     "broker_api_key":            None,           # from env; never logged
     "broker_secret":             None,           # from env; never logged
